@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ListItemApiController;
 use App\Http\Controllers\Api\TaskApiController;
+use App\Http\Controllers\Api\TaskCommentApiController;
 use App\Http\Controllers\Api\TaskListApiController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
@@ -31,6 +32,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/tasks/{task}/complete', [TaskApiController::class, 'complete']);
     Route::post('/tasks/{task}/uncomplete', [TaskApiController::class, 'uncomplete']);
     Route::post('/tasks/{task}/skip', [TaskApiController::class, 'skip']);
+    Route::get('/tasks/{task}/comments', [TaskCommentApiController::class, 'index']);
+    Route::post('/tasks/{task}/comments', [TaskCommentApiController::class, 'store']);
+    Route::delete('/tasks/{task}/comments/{comment}', [TaskCommentApiController::class, 'destroy'])->scopeBindings();
 
     // Task Lists
     Route::get('/task-lists', [TaskListApiController::class, 'index']);
