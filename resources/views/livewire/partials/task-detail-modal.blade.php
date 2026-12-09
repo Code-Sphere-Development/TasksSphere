@@ -18,7 +18,7 @@
                             </span>
                         @endif
                     </div>
-                    <button type="button" wire:click="closeTaskDetail" aria-label="{{ __('Schließen') }}" class="flex-shrink-0 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all">
+                    <button type="button" wire:click="closeTaskDetail" aria-label="{{ __('Close') }}" class="flex-shrink-0 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
@@ -35,49 +35,49 @@
 
                     @if($detailPlannedAt)
                         <div class="flex justify-between gap-4">
-                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Dieser Termin') }}</dt>
-                            <dd class="text-right text-gray-900 dark:text-white">{{ \Illuminate\Support\Carbon::parse($detailPlannedAt)->format('d.m.Y H:i') }} {{ __('Uhr') }}</dd>
+                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('This occurrence') }}</dt>
+                            <dd class="text-right text-gray-900 dark:text-white">{{ \Illuminate\Support\Carbon::parse($detailPlannedAt)->isoFormat('L LT') }}</dd>
                         </div>
                     @endif
 
                     @if($detailTask->due_at)
                         <div class="flex justify-between gap-4">
-                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Fällig am') }}</dt>
-                            <dd class="text-right text-gray-900 dark:text-white">{{ $detailTask->due_at->format('d.m.Y H:i') }} {{ __('Uhr') }}</dd>
+                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Due on') }}</dt>
+                            <dd class="text-right text-gray-900 dark:text-white">{{ $detailTask->due_at->isoFormat('L LT') }}</dd>
                         </div>
                     @endif
 
                     @if($detailTask->assignedTo)
                         <div class="flex justify-between gap-4">
-                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Zuständig') }}</dt>
+                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Responsible') }}</dt>
                             <dd class="text-right text-gray-900 dark:text-white">{{ $detailTask->assignedTo->name }}</dd>
                         </div>
                     @endif
 
                     @if($detailTask->rotation_strategy)
                         <div class="flex justify-between gap-4">
-                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Wechsel') }}</dt>
+                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Rotation') }}</dt>
                             <dd class="text-right text-gray-900 dark:text-white">{{ $detailTask->rotation_strategy->label() }}</dd>
                         </div>
                     @endif
 
                     @if($detailTask->priority)
                         <div class="flex justify-between gap-4">
-                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Priorität') }}</dt>
+                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Priority') }}</dt>
                             <dd class="text-right text-gray-900 dark:text-white">{{ $detailTask->priority->label() }}</dd>
                         </div>
                     @endif
 
                     @if($detailTask->recurrenceSummary())
                         <div class="flex justify-between gap-4">
-                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Wiederholung') }}</dt>
+                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Recurrence') }}</dt>
                             <dd class="text-right text-gray-900 dark:text-white break-words">{{ $detailTask->recurrenceSummary() }}</dd>
                         </div>
                     @endif
 
                     @if($detailTask->taskList)
                         <div class="flex justify-between gap-4">
-                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Liste') }}</dt>
+                            <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('List') }}</dt>
                             <dd class="text-right">
                                 <a href="{{ route('lists.show', $detailTask->taskList) }}" class="text-brand-600 dark:text-brand-400 hover:underline break-words">
                                     {{ $detailTask->taskList->title }}
@@ -87,20 +87,20 @@
                     @endif
 
                     <div class="flex justify-between gap-4">
-                        <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Erstellt am') }}</dt>
-                        <dd class="text-right text-gray-900 dark:text-white">{{ $detailTask->created_at->format('d.m.Y') }}</dd>
+                        <dt class="font-semibold text-gray-500 dark:text-gray-400 flex-shrink-0">{{ __('Created on') }}</dt>
+                        <dd class="text-right text-gray-900 dark:text-white">{{ $detailTask->created_at->isoFormat('L') }}</dd>
                     </div>
                 </dl>
 
                 <div class="mt-8 flex flex-col sm:flex-row-reverse gap-3">
                     <button type="button" wire:click="completeTask({{ $detailTask->id }}, '{{ $detailPlannedAt }}')" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-bold rounded-xl shadow-lg text-white bg-green-600 hover:bg-green-700 transition-all">
-                        {{ __('Erledigen') }}
+                        {{ __('Complete') }}
                     </button>
                     <button type="button" wire:click="editTask({{ $detailTask->id }})" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 border border-gray-300 dark:border-gray-600 text-base font-bold rounded-xl shadow-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-all">
-                        {{ __('Bearbeiten') }}
+                        {{ __('Edit') }}
                     </button>
                     <button type="button" wire:click="deleteTask({{ $detailTask->id }}, '{{ $detailPlannedAt }}')" class="w-full sm:w-auto sm:mr-auto inline-flex justify-center items-center px-6 py-3 text-base font-medium rounded-xl text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400 transition-colors">
-                        {{ __('Löschen') }}
+                        {{ __('Delete') }}
                     </button>
                 </div>
             </div>

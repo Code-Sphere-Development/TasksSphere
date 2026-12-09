@@ -22,10 +22,10 @@ enum TaskRotation: string
     public function label(): string
     {
         return match ($this) {
-            self::Random => __('Zufällig'),
-            self::LeastAssigned => __('Am seltensten zuständig'),
-            self::LeastCompleted => __('Am seltensten erledigt'),
-            self::KeepLast => __('Zuständige Person bleibt'),
+            self::Random => __('Random'),
+            self::LeastAssigned => __('Least assigned'),
+            self::LeastCompleted => __('Least completed'),
+            self::KeepLast => __('Keep last assigned'),
         };
     }
 

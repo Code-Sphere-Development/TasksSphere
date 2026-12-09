@@ -4,7 +4,7 @@
         <div class="mb-8">
             <a href="{{ route('lists.index') }}" wire:navigate class="inline-flex items-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors mb-4">
                 <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                {{ __('Alle Listen') }}
+                {{ __('All lists') }}
             </a>
             <div class="flex items-center space-x-3">
                 @if($taskList->icon)
@@ -33,13 +33,13 @@
                                     <form wire:submit.prevent="saveEditItem" class="space-y-3">
                                         <input type="text" wire:model="editingItemTitle" class="block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 transition-colors sm:text-sm p-3" autofocus>
                                         @error('editingItemTitle') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
-                                        <textarea wire:model="editingItemNote" rows="2" placeholder="{{ __('Notiz (optional)') }}" class="block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 transition-colors sm:text-sm p-3"></textarea>
+                                        <textarea wire:model="editingItemNote" rows="2" placeholder="{{ __('Note (optional)') }}" class="block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 transition-colors sm:text-sm p-3"></textarea>
                                         <div class="flex space-x-2">
                                             <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-bold rounded-xl text-white bg-brand-600 hover:bg-brand-700 transition-all">
-                                                {{ __('Speichern') }}
+                                                {{ __('Save') }}
                                             </button>
                                             <button type="button" wire:click="cancelEditItem" class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 text-sm font-bold rounded-xl text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-all">
-                                                {{ __('Abbrechen') }}
+                                                {{ __('Cancel') }}
                                             </button>
                                         </div>
                                     </form>
@@ -67,7 +67,7 @@
                     <span class="flex-shrink-0 h-6 w-6 rounded-full border-2 border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-400">
                         <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                     </span>
-                    <input type="text" wire:model="newItemTitle" placeholder="{{ __('Eintrag hinzufügen...') }}" class="ml-3 flex-grow border-0 bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-0 p-0" wire:keydown.enter="addItem">
+                    <input type="text" wire:model="newItemTitle" placeholder="{{ __('Add entry...') }}" class="ml-3 flex-grow border-0 bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-0 p-0" wire:keydown.enter="addItem">
                 </form>
             </div>
 
@@ -76,7 +76,7 @@
                 <div class="mt-6">
                     <button wire:click="$toggle('showCompletedItems')" class="flex items-center space-x-2 text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors mb-3 px-1">
                         <svg class="h-4 w-4 transition-transform {{ $showCompletedItems ? 'rotate-90' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        <span>{{ __('Erledigt') }}</span>
+                        <span>{{ __('Done') }}</span>
                         <span class="px-2 py-0.5 text-xs bg-gray-100 dark:bg-gray-700 rounded-full font-bold">{{ $completedItems->count() }}</span>
                     </button>
 
@@ -98,8 +98,8 @@
                         </div>
 
                         <div class="mt-3 flex justify-end">
-                            <button wire:click="clearCompleted" wire:confirm="{{ __('Alle erledigten Einträge löschen?') }}" class="text-sm font-medium text-red-500 hover:text-red-700 dark:hover:text-red-400 transition-colors">
-                                {{ __('Erledigte löschen') }}
+                            <button wire:click="clearCompleted" wire:confirm="{{ __('Delete all completed entries?') }}" class="text-sm font-medium text-red-500 hover:text-red-700 dark:hover:text-red-400 transition-colors">
+                                {{ __('Delete completed') }}
                             </button>
                         </div>
                     @endif
@@ -119,16 +119,16 @@
                                         <x-task-id :id="$task->id" class="text-xs flex-shrink-0" />
                                         <h3 class="text-sm font-bold text-gray-900 dark:text-white truncate">{{ $task->title }}</h3>
                                         @if($task->isRecurring())
-                                            <span class="text-purple-500 dark:text-purple-400 flex-shrink-0" title="{{ __('Wiederkehrend') }}">&#8635;</span>
+                                            <span class="text-purple-500 dark:text-purple-400 flex-shrink-0" title="{{ __('Recurring') }}">&#8635;</span>
                                         @endif
                                     </div>
                                     @if($task->due_at)
                                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                                            {{ $task->due_at->translatedFormat('d.m.Y H:i') }} {{ __('Uhr') }}
+                                            {{ $task->due_at->isoFormat('L LT') }}
                                         </p>
                                     @endif
                                 </div>
-                                <button wire:click="removeTask({{ $task->id }})" class="flex-shrink-0 ml-2 p-1.5 text-gray-300 dark:text-gray-600 hover:text-red-500 dark:hover:text-red-400 rounded-lg opacity-0 group-hover:opacity-100 transition-all" title="{{ __('Entfernen') }}">
+                                <button wire:click="removeTask({{ $task->id }})" class="flex-shrink-0 ml-2 p-1.5 text-gray-300 dark:text-gray-600 hover:text-red-500 dark:hover:text-red-400 rounded-lg opacity-0 group-hover:opacity-100 transition-all" title="{{ __('Remove') }}">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>
                             </div>
@@ -140,8 +140,8 @@
                     <div class="bg-brand-50 dark:bg-brand-900/20 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4">
                         <svg class="h-8 w-8 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ __('Keine Aufgaben zugeordnet') }}</h3>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Ordne Aufgaben dieser Liste zu.') }}</p>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ __('No tasks assigned') }}</h3>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Assign tasks to this list.') }}</p>
                 </div>
             @endif
 
@@ -149,7 +149,7 @@
             <div class="mt-6">
                 <button wire:click="$toggle('showTaskPicker')" class="inline-flex items-center px-4 py-2 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all">
                     <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    {{ __('Aufgabe zuordnen') }}
+                    {{ __('Assign task') }}
                 </button>
 
                 @if($showTaskPicker)
@@ -161,14 +161,14 @@
                                         <x-task-id :id="$task->id" class="mr-1.5 text-xs" />
                                         <span class="text-sm font-medium text-gray-900 dark:text-white">{{ $task->title }}</span>
                                         @if($task->due_at)
-                                            <span class="ml-2 text-xs text-gray-500 dark:text-gray-400">{{ $task->due_at->translatedFormat('d.m.Y') }}</span>
+                                            <span class="ml-2 text-xs text-gray-500 dark:text-gray-400">{{ $task->due_at->isoFormat('L') }}</span>
                                         @endif
                                     </button>
                                 @endforeach
                             </div>
                         @else
                             <div class="px-5 py-4 text-sm text-gray-500 dark:text-gray-400 text-center">
-                                {{ __('Keine verfügbaren Aufgaben') }}
+                                {{ __('No available tasks') }}
                             </div>
                         @endif
                     </div>

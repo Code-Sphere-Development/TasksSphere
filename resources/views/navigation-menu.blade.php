@@ -16,13 +16,13 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
                     <x-nav-link href="{{ route('calendar.index') }}" :active="request()->routeIs('calendar.*')">
-                        {{ __('Kalender') }}
+                        {{ __('Calendar') }}
                     </x-nav-link>
                     <x-nav-link href="{{ route('lists.index') }}" :active="request()->routeIs('lists.*')">
-                        {{ __('Listen') }}
+                        {{ __('Lists') }}
                     </x-nav-link>
                     <x-nav-link href="{{ route('household.index') }}" :active="request()->routeIs('household.*')">
-                        {{ __('Haushalte') }}
+                        {{ __('Households') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -91,13 +91,13 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('calendar.index') }}" :active="request()->routeIs('calendar.*')">
-                {{ __('Kalender') }}
+                {{ __('Calendar') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('lists.index') }}" :active="request()->routeIs('lists.*')">
-                {{ __('Listen') }}
+                {{ __('Lists') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('household.index') }}" :active="request()->routeIs('household.*')">
-                {{ __('Haushalte') }}
+                {{ __('Households') }}
             </x-responsive-nav-link>
         </div>
 

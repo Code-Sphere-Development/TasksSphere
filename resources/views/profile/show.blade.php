@@ -13,7 +13,7 @@
                 </x-slot>
 
                 <x-slot name="description">
-                    Name, E-Mail, Passwort und Sprache verwaltest du zentral in deinem CodeSphere-Konto.
+                    {{ __('You manage your name, email, password and language centrally in your CodeSphere account.') }}
                 </x-slot>
 
                 <x-slot name="content">
@@ -31,7 +31,7 @@
                     <div class="mt-6">
                         <a href="{{ rtrim(config('codesphere.url'), '/') }}/profile"
                            class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-gray-200 border border-transparent rounded-md font-semibold text-xs text-white dark:text-gray-800 uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-white transition ease-in-out duration-150">
-                            In CodeSphere bearbeiten
+                            {{ __('Edit in CodeSphere') }}
                         </a>
                     </div>
                 </x-slot>

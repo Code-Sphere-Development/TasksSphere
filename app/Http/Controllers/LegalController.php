@@ -16,12 +16,12 @@ class LegalController extends Controller
 {
     public function imprint(): View
     {
-        return $this->render('impressum', __('Impressum'));
+        return $this->render('impressum', __('Legal notice'));
     }
 
     public function privacy(): View
     {
-        return $this->render('datenschutz', __('Datenschutz'));
+        return $this->render('datenschutz', __('Privacy'));
     }
 
     private function render(string $file, string $title): View

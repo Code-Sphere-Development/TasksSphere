@@ -39,8 +39,7 @@ class TaskAssignedNotification extends Notification implements ShouldQueue
 
     public function toFcm(object $notifiable): FcmMessage
     {
-        $lang = $notifiable->language ?? 'de';
-        $title = $lang === 'en' ? 'New task for you' : 'Neue Aufgabe für dich';
+        $title = __('New task for you', [], $notifiable->language ?? 'de');
 
         return (new FcmMessage(notification: new FcmNotification(
             title: $title,

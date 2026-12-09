@@ -9,8 +9,8 @@
                     TasksSphere
                 </a>
                 <nav class="flex gap-4 text-sm">
-                    <a href="{{ route('legal.imprint') }}" @class(['font-semibold text-gray-900 dark:text-white' => request()->routeIs('legal.imprint'), 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white' => ! request()->routeIs('legal.imprint')])>{{ __('Impressum') }}</a>
-                    <a href="{{ route('legal.privacy') }}" @class(['font-semibold text-gray-900 dark:text-white' => request()->routeIs('legal.privacy'), 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white' => ! request()->routeIs('legal.privacy')])>{{ __('Datenschutz') }}</a>
+                    <a href="{{ route('legal.imprint') }}" @class(['font-semibold text-gray-900 dark:text-white' => request()->routeIs('legal.imprint'), 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white' => ! request()->routeIs('legal.imprint')])>{{ __('Legal notice') }}</a>
+                    <a href="{{ route('legal.privacy') }}" @class(['font-semibold text-gray-900 dark:text-white' => request()->routeIs('legal.privacy'), 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white' => ! request()->routeIs('legal.privacy')])>{{ __('Privacy') }}</a>
                 </nav>
             </div>
 

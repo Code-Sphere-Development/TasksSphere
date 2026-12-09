@@ -21,10 +21,10 @@ enum TaskPriority: int
     public function label(): string
     {
         return match ($this) {
-            self::Urgent => __('Dringend'),
-            self::High => __('Hoch'),
-            self::Medium => __('Mittel'),
-            self::Low => __('Niedrig'),
+            self::Urgent => __('Urgent'),
+            self::High => __('High'),
+            self::Medium => __('Medium'),
+            self::Low => __('Low'),
         };
     }
 

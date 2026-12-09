@@ -4,12 +4,12 @@
     </x-slot>
 
     <x-slot name="description">
-        Löscht dein Konto in TasksSphere. Dein CodeSphere-Konto bleibt bestehen.
+        {{ __('Deletes your TasksSphere account. Your CodeSphere account stays.') }}
     </x-slot>
 
     <x-slot name="content">
         <div class="max-w-xl text-sm text-gray-600 dark:text-gray-400">
-            Dein Konto und die zugehörigen Daten in TasksSphere werden endgültig gelöscht.
+            {{ __('Your account and its data in TasksSphere will be permanently deleted.') }}
         </div>
 
         <div class="mt-5">
@@ -24,7 +24,7 @@
             </x-slot>
 
             <x-slot name="content">
-                Bist du sicher? Gib zur Bestätigung deine E-Mail-Adresse ein.
+                {{ __('Are you sure? Enter your email address to confirm.') }}
 
                 <div class="mt-4">
                     <x-input type="email" class="mt-1 block w-3/4"

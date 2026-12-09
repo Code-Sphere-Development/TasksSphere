@@ -20,7 +20,7 @@ enum TaskSource: string
     public function label(): string
     {
         return match ($this) {
-            self::Manual => __('Selbst angelegt'),
+            self::Manual => __('Created manually'),
             self::Agent => __('Agent'),
             self::Import => __('Import'),
         };

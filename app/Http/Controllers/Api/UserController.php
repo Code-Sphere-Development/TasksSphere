@@ -40,8 +40,9 @@ class UserController extends Controller
         }
 
         if ($changed->isNotEmpty()) {
-            $message = 'Name, E-Mail und Passwort werden in CodeSphere geändert: '
-                .rtrim((string) config('codesphere.url'), '/').'/profile';
+            $message = __('Name, email and password are changed in CodeSphere: :url', [
+                'url' => rtrim((string) config('codesphere.url'), '/').'/profile',
+            ]);
 
             throw ValidationException::withMessages(
                 $changed->mapWithKeys(fn (string $field) => [$field => [$message]])->all()
@@ -50,10 +51,12 @@ class UserController extends Controller
 
         if (array_key_exists('language', $validated) && $validated['language'] !== null) {
             $user->update(['language' => $validated['language']]);
+            // Die Antwort kommt schon in der neu gewaehlten Sprache.
+            app()->setLocale($validated['language']);
         }
 
         return response()->json([
-            'message' => 'Profil aktualisiert',
+            'message' => __('Profile updated'),
             'user' => $user->fresh(),
         ]);
     }

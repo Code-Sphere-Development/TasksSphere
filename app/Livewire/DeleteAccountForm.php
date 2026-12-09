@@ -31,7 +31,7 @@ class DeleteAccountForm extends Component
         $user = Auth::user();
 
         if (mb_strtolower(trim($this->confirmation)) !== mb_strtolower((string) $user->email)) {
-            $this->addError('confirmation', 'Bitte gib zur Bestätigung deine E-Mail-Adresse ein.');
+            $this->addError('confirmation', __('Please enter your email address to confirm.'));
 
             return null;
         }

@@ -251,7 +251,7 @@ class TaskManager extends Component
 
             $upcoming[] = [
                 'key' => $date->toDateString(),
-                'title' => $date->isTomorrow() ? __('Morgen') : $date->translatedFormat('l, d.m.'),
+                'title' => $date->isTomorrow() ? __('Tomorrow') : $date->isoFormat('dddd, L'),
                 'occurrences' => $ofDay->values(),
             ];
         }

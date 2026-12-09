@@ -87,6 +87,14 @@ Einrichtung:
 
 Hintergrund und Entscheidungen: `docs/superpowers/specs/2026-11-13-accountsphere-sso-design.md`.
 
+## Sprache und Übersetzungen
+
+Die Sprache der Weboberfläche legt `code-sphere/oauth` fest (AccountSphere-Profil, sonst Browser, sonst Englisch). Die API richtet sich nach `Accept-Language`.
+
+Konvention wie in AccountSphere: **englische Texte sind die Keys** (`__('New Task')`), `lang/de.json` enthält die deutschen Texte. Eine `en.json` gibt es nicht, Englisch ist der Key selbst. Datum und Uhrzeit werden über `isoFormat('L')`, `isoFormat('LT')` usw. in der aktiven Sprache formatiert, nicht mit festen Formaten wie `d.m.Y`.
+
+`tests/Feature/TranslationCoverageTest.php` schlägt fehl, wenn ein verwendeter Key in `lang/de.json` fehlt, ein Key dort ungenutzt ist oder ein Key deutsch ist.
+
 ## API Dokumentation
 
 Die API nutzt Laravel Sanctum für die Authentifizierung. Alle Requests müssen den Header `Accept: application/json` enthalten.
