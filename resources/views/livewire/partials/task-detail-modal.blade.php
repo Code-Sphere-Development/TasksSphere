@@ -92,6 +92,8 @@
                     </div>
                 </dl>
 
+                <livewire:task-comments :task-id="$detailTask->id" :key="'task-comments-'.$detailTask->id" />
+
                 <div class="mt-8 flex flex-col sm:flex-row-reverse gap-3">
                     <button type="button" wire:click="completeTask({{ $detailTask->id }}, '{{ $detailPlannedAt }}')" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-bold rounded-xl shadow-lg text-white bg-green-600 hover:bg-green-700 transition-all">
                         {{ __('Erledigen') }}

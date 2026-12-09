@@ -155,5 +155,13 @@
     "Authentication failed.": "Die Anmeldung ist fehlgeschlagen.",
     "Authentication failed. Please try again.": "Die Anmeldung ist fehlgeschlagen. Bitte erneut versuchen.",
     "Could not fetch user profile.": "Dein Profil konnte nicht von CodeSphere geladen werden.",
-    "Your account type is not allowed for this application.": "Mit diesem Kontotyp kannst du TasksSphere nicht nutzen. Melde dich mit einem anderen CodeSphere-Konto an."
+    "Your account type is not allowed for this application.": "Mit diesem Kontotyp kannst du TasksSphere nicht nutzen. Melde dich mit einem anderen CodeSphere-Konto an.",
+    "Comments": "Kommentare",
+    "No comments yet.": "Noch keine Kommentare.",
+    "Former account": "Ehemaliges Konto",
+    "Delete this comment?": "Diesen Kommentar löschen?",
+    "Delete comment": "Kommentar löschen",
+    "Write a comment": "Kommentar schreiben",
+    "Write a comment…": "Kommentar schreiben …",
+    "Comment": "Kommentieren"
 }
