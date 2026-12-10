@@ -211,5 +211,14 @@
     "Your tasks are stored safely in the cloud and available from anywhere.": "Deine Aufgaben sind sicher in der Cloud gespeichert und von überall abrufbar.",
     "Accounts are managed in CodeSphere.": "Konten werden in CodeSphere verwaltet.",
     "Signed out": "Abgemeldet",
-    "FCM token updated": "FCM Token aktualisiert"
+    "FCM token updated": "FCM Token aktualisiert",
+    "Comments": "Kommentare",
+    "No comments yet.": "Noch keine Kommentare.",
+    "Former account": "Ehemaliges Konto",
+    "Delete this comment?": "Diesen Kommentar löschen?",
+    "Delete comment": "Kommentar löschen",
+    "Write a comment": "Kommentar schreiben",
+    "Write a comment…": "Kommentar schreiben …",
+    "Comment": "Kommentieren",
+    "New comment": "Neuer Kommentar"
 }

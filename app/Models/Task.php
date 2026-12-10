@@ -62,6 +62,12 @@ class Task extends Model
         return $this->hasMany(TaskCompletion::class);
     }
 
+    /** Aeltester zuerst, wie ein Verlauf; id als Gleichstand-Brecher. */
+    public function comments()
+    {
+        return $this->hasMany(TaskComment::class)->orderBy('created_at')->orderBy('id');
+    }
+
     /** Der Kreis moeglicher Zustaendiger. */
     public function assignees()
     {
