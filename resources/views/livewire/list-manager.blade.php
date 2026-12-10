@@ -3,15 +3,15 @@
         <!-- Header Section -->
         <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
             <div>
-                <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">{{ __('Listen') }}</h1>
+                <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">{{ __('Lists') }}</h1>
                 <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    <a href="{{ route('dashboard') }}" wire:navigate class="text-brand-600 dark:text-brand-400 hover:underline">{{ __('Aufgaben') }}</a>
+                    <a href="{{ route('dashboard') }}" wire:navigate class="text-brand-600 dark:text-brand-400 hover:underline">{{ __('Tasks') }}</a>
                 </p>
             </div>
             <div class="mt-4 md:mt-0">
                 <button type="button" wire:click="showCreateForm" class="inline-flex items-center px-4 py-2 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all">
                     <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    {{ __('Neue Liste') }}
+                    {{ __('New list') }}
                 </button>
             </div>
         </div>
@@ -24,35 +24,35 @@
                     <span class="bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-300 p-2 rounded-lg mr-3">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     </span>
-                    {{ $isEditing ? __('Liste bearbeiten') : __('Neue Liste erstellen') }}
+                    {{ $isEditing ? __('Edit list') : __('Create new list') }}
                 </h2>
 
                 <form wire:submit.prevent="{{ $isEditing ? 'updateList' : 'createList' }}" class="space-y-6">
                     <!-- Title -->
                     <div>
-                        <label for="title" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('Titel') }}</label>
-                        <input type="text" id="title" wire:model="title" placeholder="{{ __('z.B. Einkaufsliste') }}" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 transition-colors sm:text-sm p-3">
+                        <label for="title" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('Title') }}</label>
+                        <input type="text" id="title" wire:model="title" placeholder="{{ __('e.g. Shopping list') }}" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 transition-colors sm:text-sm p-3">
                         @error('title') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
                     </div>
 
                     <!-- Description -->
                     <div>
-                        <label for="description" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('Beschreibung (optional)') }}</label>
-                        <textarea id="description" wire:model="description" rows="2" placeholder="{{ __('Weitere Informationen...') }}" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 transition-colors sm:text-sm p-3"></textarea>
+                        <label for="description" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('Description (optional)') }}</label>
+                        <textarea id="description" wire:model="description" rows="2" placeholder="{{ __('More information...') }}" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 transition-colors sm:text-sm p-3"></textarea>
                     </div>
 
                     <!-- Type Selector (Radio Cards) -->
                     @if(!$isEditing)
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{{ __('Listentyp') }}</label>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{{ __('List type') }}</label>
                         <div class="grid grid-cols-2 gap-4">
                             <label class="relative flex items-center p-4 rounded-xl border-2 cursor-pointer transition-all {{ $type === 'checklist' ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20' : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50' }}">
                                 <input type="radio" wire:model.live="type" value="checklist" class="sr-only">
                                 <div class="flex items-center space-x-3">
                                     <span class="text-2xl">&#10003;</span>
                                     <div>
-                                        <span class="block text-sm font-bold text-gray-900 dark:text-white">{{ __('Checkliste') }}</span>
-                                        <span class="block text-xs text-gray-500 dark:text-gray-400">{{ __('Einfache Abhak-Liste') }}</span>
+                                        <span class="block text-sm font-bold text-gray-900 dark:text-white">{{ __('Checklist') }}</span>
+                                        <span class="block text-xs text-gray-500 dark:text-gray-400">{{ __('Simple checklist') }}</span>
                                     </div>
                                 </div>
                             </label>
@@ -61,8 +61,8 @@
                                 <div class="flex items-center space-x-3">
                                     <span class="text-2xl">&#128203;</span>
                                     <div>
-                                        <span class="block text-sm font-bold text-gray-900 dark:text-white">{{ __('Aufgaben-Liste') }}</span>
-                                        <span class="block text-xs text-gray-500 dark:text-gray-400">{{ __('Mit Datum & Details') }}</span>
+                                        <span class="block text-sm font-bold text-gray-900 dark:text-white">{{ __('Task list') }}</span>
+                                        <span class="block text-xs text-gray-500 dark:text-gray-400">{{ __('With dates & details') }}</span>
                                     </div>
                                 </div>
                             </label>
@@ -72,7 +72,7 @@
 
                     <!-- Emoji Picker -->
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{{ __('Symbol (optional)') }}</label>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{{ __('Icon (optional)') }}</label>
                         <div class="flex flex-wrap gap-2">
                             @foreach(['&#128203;', '&#128221;', '&#128218;', '&#127919;', '&#11088;', '&#10084;&#65039;', '&#127968;', '&#128176;', '&#127828;', '&#9992;&#65039;', '&#128170;', '&#127911;', '&#128218;', '&#128640;', '&#127793;', '&#128161;', '&#127881;', '&#128736;&#65039;', '&#128293;', '&#128142;'] as $emoji)
                                 <button type="button" wire:click="$set('icon', '{{ $emoji }}')" class="w-10 h-10 flex items-center justify-center text-xl rounded-lg border-2 transition-all {{ $icon === $emoji ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 scale-110' : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50' }}">
@@ -89,7 +89,7 @@
 
                     <!-- Color Swatches -->
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{{ __('Farbe (optional)') }}</label>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{{ __('Color (optional)') }}</label>
                         <div class="flex flex-wrap gap-2">
                             @foreach(['#EF4444', '#F97316', '#F59E0B', '#84CC16', '#22C55E', '#14B8A6', '#06B6D4', '#3B82F6', '#6366F1', '#8B5CF6', '#EC4899', '#F43F5E'] as $swatch)
                                 <button type="button" wire:click="$set('color', '{{ $swatch }}')" class="w-8 h-8 rounded-full border-2 transition-all {{ $color === $swatch ? 'border-gray-900 dark:border-white scale-125 ring-2 ring-offset-2 ring-brand-500' : 'border-transparent hover:scale-110' }}" style="background-color: {{ $swatch }}"></button>
@@ -105,10 +105,10 @@
                     <!-- Action Buttons -->
                     <div class="flex flex-col md:flex-row justify-end space-y-3 md:space-y-0 md:space-x-3 pt-4">
                         <button type="button" wire:click="resetForm" class="inline-flex items-center justify-center px-8 py-3 border border-gray-300 dark:border-gray-600 text-base font-bold rounded-xl shadow-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-all">
-                            {{ __('Abbrechen') }}
+                            {{ __('Cancel') }}
                         </button>
                         <button type="submit" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-bold rounded-xl shadow-lg text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all transform hover:-translate-y-0.5">
-                            {{ $isEditing ? __('Änderungen speichern') : __('Liste erstellen') }}
+                            {{ $isEditing ? __('Save Changes') : __('Create list') }}
                         </button>
                     </div>
                 </form>
@@ -120,7 +120,7 @@
         <section class="mb-12">
             <h2 class="text-sm font-black uppercase tracking-widest text-brand-600 dark:text-brand-400 flex items-center px-2 mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-500 mr-2"></span>
-                {{ __('Meine Listen') }}
+                {{ __('My lists') }}
                 <span class="ml-2 px-2 py-0.5 text-xs bg-brand-100 dark:bg-brand-900/30 rounded-full font-bold">
                     {{ $myLists->count() }}
                 </span>
@@ -156,7 +156,7 @@
                                 <button wire:click="editList({{ $list->id }})" class="p-2 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-all">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                                 </button>
-                                <button wire:click="deleteList({{ $list->id }})" wire:confirm="{{ __('Liste wirklich löschen?') }}" class="p-2 text-gray-400 hover:text-red-600 dark:hover:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-all">
+                                <button wire:click="deleteList({{ $list->id }})" wire:confirm="{{ __('Really delete this list?') }}" class="p-2 text-gray-400 hover:text-red-600 dark:hover:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-all">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                                 </button>
                             </div>
@@ -166,8 +166,8 @@
             @else
                 <div class="text-center py-16 bg-white dark:bg-gray-800 rounded-3xl border-2 border-dashed border-gray-100 dark:border-gray-700 shadow-sm">
                     <div class="text-4xl mb-3">&#128203;</div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ __('Noch keine Listen') }}</h3>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Erstelle deine erste Liste, um loszulegen.') }}</p>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ __('No lists yet') }}</h3>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Create your first list to get started.') }}</p>
                 </div>
             @endif
         </section>

@@ -45,8 +45,7 @@ class TaskReminderNotification extends Notification implements ShouldQueue
      */
     public function toFcm(object $notifiable): FcmMessage
     {
-        $lang = $notifiable->language ?? 'de';
-        $title = $lang === 'en' ? 'Task due!' : 'Aufgabe fällig!';
+        $title = __('Task due!', [], $notifiable->language ?? 'de');
 
         return (new FcmMessage(notification: new FcmNotification(
             title: $title,

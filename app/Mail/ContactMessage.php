@@ -28,7 +28,7 @@ class ContactMessage extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: __('Kontaktanfrage von :name', ['name' => $this->name]),
+            subject: __('Contact request from :name', ['name' => $this->name]),
             replyTo: [new Address($this->email, $this->name)],
         );
     }

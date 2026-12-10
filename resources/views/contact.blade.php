@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <x-slot name="title">{{ __('Kontakt') }}</x-slot>
+    <x-slot name="title">{{ __('Contact') }}</x-slot>
 
     <div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-10 px-4">
         <div class="mx-auto max-w-xl">
@@ -9,9 +9,9 @@
             </a>
 
             <div class="mt-6 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm p-6 sm:p-10">
-                <h1 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">{{ __('Kontakt') }}</h1>
+                <h1 class="text-2xl font-black text-gray-900 dark:text-white tracking-tight">{{ __('Contact') }}</h1>
                 <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    {{ __('Schreib uns, wir antworten per E-Mail an die Adresse, die du hier angibst.') }}
+                    {{ __('Write to us; we reply by email to the address you give here.') }}
                 </p>
 
                 @if(session('status'))
@@ -31,14 +31,14 @@
                     </div>
 
                     <div>
-                        <label for="email" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('E-Mail-Adresse') }}</label>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('Email address') }}</label>
                         <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email"
                                class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 sm:text-sm p-3">
                         @error('email') <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
-                        <label for="message" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('Nachricht') }}</label>
+                        <label for="message" class="block text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('Message') }}</label>
                         <textarea id="message" name="message" rows="6" required
                                   class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-xl shadow-sm focus:ring-brand-500 focus:border-brand-500 sm:text-sm p-3">{{ old('message') }}</textarea>
                         @error('message') <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
@@ -52,12 +52,12 @@
                     </div>
 
                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                        {{ __('Deine Angaben werden nur zur Beantwortung deiner Anfrage verwendet.') }}
-                        <a href="{{ route('legal.privacy') }}" class="underline hover:text-gray-900 dark:hover:text-white">{{ __('Datenschutz') }}</a>
+                        {{ __('Your details are used only to answer your request.') }}
+                        <a href="{{ route('legal.privacy') }}" class="underline hover:text-gray-900 dark:hover:text-white">{{ __('Privacy') }}</a>
                     </p>
 
                     <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-bold rounded-xl shadow-sm text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all">
-                        {{ __('Nachricht senden') }}
+                        {{ __('Send message') }}
                     </button>
                 </form>
             </div>

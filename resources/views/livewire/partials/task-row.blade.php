@@ -10,7 +10,7 @@
 
     <time class="w-12 sm:w-14 flex-shrink-0 tabular-nums text-sm font-bold text-gray-900 dark:text-gray-100"
           @if($plannedAt) datetime="{{ $plannedAt->toIso8601String() }}" @endif>
-        {{ $plannedAt?->format('H:i') ?? '—' }}
+        {{ $plannedAt?->isoFormat('LT') ?? '—' }}
     </time>
 
     <button type="button" wire:click="showTaskDetail({{ $task->id }}, '{{ $plannedAt }}')"
@@ -64,18 +64,18 @@
     </button>
 
     <div class="hidden sm:flex items-center gap-1 flex-shrink-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-        <button type="button" wire:click="editTask({{ $task->id }})" title="{{ __('Bearbeiten') }}"
+        <button type="button" wire:click="editTask({{ $task->id }})" title="{{ __('Edit') }}"
                 class="p-2 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-colors">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
         </button>
-        <button type="button" wire:click="deleteTask({{ $task->id }}, '{{ $plannedAt }}')" title="{{ __('Löschen') }}"
+        <button type="button" wire:click="deleteTask({{ $task->id }}, '{{ $plannedAt }}')" title="{{ __('Delete') }}"
                 class="p-2 text-gray-400 hover:text-red-600 dark:hover:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
         </button>
     </div>
 
     <button type="button" wire:click="completeTask({{ $task->id }}, '{{ $plannedAt }}')"
-            title="{{ __('Erledigen') }}" aria-label="{{ __('Erledigen') }}"
+            title="{{ __('Complete') }}" aria-label="{{ __('Complete') }}"
             class="flex-shrink-0 h-11 w-11 rounded-full border-2 border-gray-200 dark:border-gray-600 text-gray-300 dark:text-gray-600 hover:border-emerald-500 hover:bg-emerald-500 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 flex items-center justify-center transition-colors">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
     </button>

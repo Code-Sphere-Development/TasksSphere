@@ -35,10 +35,10 @@ class TaskCommentedNotification extends Notification implements ShouldQueue
 
     public function toFcm(object $notifiable): FcmMessage
     {
-        $lang = $notifiable->language ?? 'de';
+        $locale = $notifiable->language ?? 'de';
         $task = $this->comment->task;
-        $prefix = $lang === 'en' ? 'New comment' : 'Neuer Kommentar';
-        $author = $this->comment->author?->name ?? ($lang === 'en' ? 'Former account' : 'Ehemaliges Konto');
+        $prefix = __('New comment', [], $locale);
+        $author = $this->comment->author?->name ?? __('Former account', [], $locale);
 
         return (new FcmMessage(notification: new FcmNotification(
             title: $prefix.': '.$task->title,

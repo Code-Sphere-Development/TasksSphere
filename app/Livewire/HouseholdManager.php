@@ -49,7 +49,7 @@ class HouseholdManager extends Component
 
         if (! $user) {
             throw ValidationException::withMessages([
-                'inviteEmail' => __('Kein Nutzer mit dieser E-Mail-Adresse gefunden.'),
+                'inviteEmail' => __('No user found with this email address.'),
             ]);
         }
 

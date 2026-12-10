@@ -206,3 +206,14 @@ test('strangers cannot open the comments of a task', function () {
         ->test(TaskComments::class, ['taskId' => $task->id])
         ->assertForbidden();
 });
+
+test('the push follows the language of the recipient', function () {
+    $owner = User::factory()->create(['language' => 'en']);
+    $task = Task::factory()->for($owner)->create(['title' => 'Trash']);
+    $comment = TaskComment::factory()->for($task)->create(['user_id' => null]);
+
+    $message = (new TaskCommentedNotification($comment))->toFcm($owner)->toArray();
+
+    expect($message['notification']['title'])->toBe('New comment: Trash')
+        ->and($message['notification']['body'])->toStartWith('Former account: ');
+});

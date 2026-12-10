@@ -23,7 +23,7 @@ test('the task list shows the id of each task', function () {
     Livewire::actingAs($user)
         ->test(TaskManager::class)
         ->assertSee('Muell rausbringen')
-        ->assertSeeHtml('title="Aufgaben-ID">#'.$task->id.'</span>');
+        ->assertSeeHtml('title="Task ID">#'.$task->id.'</span>');
 });
 
 test('the task detail shows the id', function () {
@@ -51,5 +51,5 @@ test('a tasks list shows the id of its tasks', function () {
 
     Livewire::actingAs($user)
         ->test(ListDetail::class, ['taskList' => $list])
-        ->assertSeeHtml('title="Aufgaben-ID">#'.$task->id.'</span>');
+        ->assertSeeHtml('title="Task ID">#'.$task->id.'</span>');
 });

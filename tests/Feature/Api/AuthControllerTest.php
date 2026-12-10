@@ -189,6 +189,7 @@ test('logout deletes the current access token', function () {
     $token = $user->createToken('mobile-app');
 
     $response = $this->withHeader('Authorization', 'Bearer '.$token->plainTextToken)
+        ->withHeader('Accept-Language', 'de')
         ->postJson('/api/logout');
 
     $response->assertStatus(200)
@@ -215,7 +216,7 @@ test('update fcm token stores the device for the user', function () {
     $user = User::factory()->create();
     Sanctum::actingAs($user);
 
-    $response = $this->postJson('/api/fcm-token', [
+    $response = $this->withHeader('Accept-Language', 'de')->postJson('/api/fcm-token', [
         'fcm_token' => 'token-abc',
         'device_id' => 'device-1',
     ]);
@@ -367,4 +368,13 @@ test('the old token of a replaced session is rejected and the rejection is logge
     Log::shouldHaveReceived('info')->withArgs(fn ($message, $context) => $message === 'API: Token abgelehnt'
         && $context['token_id'] === $oldId
         && $context['token_exists'] === false)->once();
+});
+
+test('api messages follow the accept-language header', function () {
+    Sanctum::actingAs(User::factory()->create());
+
+    $this->withHeader('Accept-Language', 'en')
+        ->postJson('/api/fcm-token', ['fcm_token' => 'token-en'])
+        ->assertOk()
+        ->assertJson(['message' => 'FCM token updated']);
 });

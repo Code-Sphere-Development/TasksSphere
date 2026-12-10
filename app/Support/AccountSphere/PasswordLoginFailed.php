@@ -13,21 +13,21 @@ class PasswordLoginFailed extends RuntimeException
 
     public static function invalidCredentials(): self
     {
-        return new self('Die Anmeldedaten sind falsch.', 422);
+        return new self(__('The login details are incorrect.'), 422);
     }
 
     public static function deactivated(): self
     {
-        return new self('Dieses Konto ist in CodeSphere deaktiviert.', 422);
+        return new self(__('This account is deactivated in CodeSphere.'), 422);
     }
 
     public static function throttled(): self
     {
-        return new self('Zu viele Anmeldeversuche. Bitte in einer Minute erneut versuchen.', 429);
+        return new self(__('Too many login attempts. Please try again in a minute.'), 429);
     }
 
     public static function unavailable(): self
     {
-        return new self('Die Anmeldung bei CodeSphere ist gerade nicht erreichbar.', 503);
+        return new self(__('CodeSphere login is currently unavailable.'), 503);
     }
 }

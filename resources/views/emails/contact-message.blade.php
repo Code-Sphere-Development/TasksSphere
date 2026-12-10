@@ -1,7 +1,7 @@
 <x-mail::message>
-# {{ __('Kontaktanfrage') }}
+# {{ __('Contact request') }}
 
-**{{ __('Von') }}:** {{ $name }} ({{ $email }})
+**{{ __('From') }}:** {{ $name }} ({{ $email }})
 
 ---
 
@@ -9,5 +9,5 @@
 
 ---
 
-{{ __('Antworten gehen direkt an den Absender.') }}
+{{ __('Replies go straight to the sender.') }}
 </x-mail::message>

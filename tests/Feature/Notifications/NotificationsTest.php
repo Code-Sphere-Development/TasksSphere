@@ -59,14 +59,14 @@ test('task reminder toFcm falls back to german when language is null', function 
     expect($message->notification->title)->toBe('Aufgabe fällig!');
 });
 
-test('task reminder toFcm falls back to german for an unknown language', function () {
+test('task reminder toFcm falls back to english for an unknown language', function () {
     $task = Task::factory()->create();
     $user = User::factory()->create(['language' => 'fr']);
 
     $message = (new TaskReminderNotification($task))->toFcm($user);
 
-    // Only 'en' produces the english title; anything else is treated as german.
-    expect($message->notification->title)->toBe('Aufgabe fällig!');
+    // Sprachen ohne Uebersetzung fallen auf Englisch zurueck (fallback_locale).
+    expect($message->notification->title)->toBe('Task due!');
 });
 
 test('task reminder toFcm casts the task id to a string in the data payload', function () {

@@ -27,6 +27,6 @@ class ContactController extends Controller
 
         return redirect()
             ->route('contact.show')
-            ->with('status', __('Deine Nachricht ist angekommen. Wir melden uns per E-Mail.'));
+            ->with('status', __('Your message has arrived. We will get back to you by email.'));
     }
 }

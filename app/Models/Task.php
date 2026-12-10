@@ -216,7 +216,7 @@ class Task extends Model
         }
 
         if (! empty($rule['times'])) {
-            $parts[] = __('um :times Uhr', ['times' => $this->joinList($rule['times'])]);
+            $parts[] = __('at :times', ['times' => $this->joinList($rule['times'])]);
         }
 
         $summary = implode(', ', $parts);
@@ -323,17 +323,21 @@ class Task extends Model
         );
         sort($weekdays);
 
-        $monday = Carbon::create(2024, 1, 1); // Ein Montag, dient nur als Bezugspunkt.
+        return $this->joinList(array_map(fn (int $iso) => self::weekdayName($iso), $weekdays));
+    }
 
-        return $this->joinList(array_map(
-            fn (int $iso) => $monday->copy()->addDays($iso - 1)->locale(app()->getLocale())->isoFormat('dd'),
-            $weekdays
-        ));
+    /**
+     * Kurzname eines ISO-Wochentags (1 = Mo) in der aktiven Sprache.
+     */
+    public static function weekdayName(int $iso): string
+    {
+        // Der 1.1.2024 ist ein Montag und dient nur als Bezugspunkt.
+        return Carbon::create(2024, 1, $iso)->locale(app()->getLocale())->isoFormat('dd');
     }
 
     protected function joinList(array $items): string
     {
-        return Arr::join($items, ', ', ' '.__('und').' ');
+        return Arr::join($items, ', ', ' '.__('and').' ');
     }
 
     /**
@@ -341,11 +345,12 @@ class Task extends Model
      */
     protected function frequencyLabel(?string $frequency, int $interval): ?string
     {
+        // Literale Keys, damit der Abdeckungstest sie findet.
         $labels = [
-            'hourly' => [__('Stündlich'), 'Stunden'],
-            'daily' => [__('Täglich'), 'Tage'],
-            'weekly' => [__('Wöchentlich'), 'Wochen'],
-            'monthly' => [__('Monatlich'), 'Monate'],
+            'hourly' => [__('Hourly'), __('Every :count hours', ['count' => $interval])],
+            'daily' => [__('Daily'), __('Every :count days', ['count' => $interval])],
+            'weekly' => [__('Weekly'), __('Every :count weeks', ['count' => $interval])],
+            'monthly' => [__('Monthly'), __('Every :count months', ['count' => $interval])],
         ];
 
         if (! isset($labels[$frequency])) {
@@ -354,11 +359,7 @@ class Task extends Model
 
         [$singular, $plural] = $labels[$frequency];
 
-        if ($interval <= 1) {
-            return $singular;
-        }
-
-        return __('Alle :count '.$plural, ['count' => $interval]);
+        return $interval <= 1 ? $singular : $plural;
     }
 
     public function isHandledAt($date): bool

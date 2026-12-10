@@ -96,7 +96,7 @@ class AuthController extends Controller
         $url = rtrim((string) config('codesphere.url'), '/').$path;
 
         return response()->json([
-            'message' => 'Konten werden in CodeSphere verwaltet.',
+            'message' => __('Accounts are managed in CodeSphere.'),
             'url' => $url,
         ], 410);
     }
@@ -107,7 +107,7 @@ class AuthController extends Controller
 
         $accessToken->delete();
 
-        return response()->json(['message' => 'Abgemeldet']);
+        return response()->json(['message' => __('Signed out')]);
     }
 
     public function updateFcmToken(Request $request)
@@ -127,6 +127,6 @@ class AuthController extends Controller
             $request->device_id
         );
 
-        return response()->json(['message' => 'FCM Token aktualisiert']);
+        return response()->json(['message' => __('FCM token updated')]);
     }
 }
